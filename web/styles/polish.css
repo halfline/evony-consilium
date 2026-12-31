@@ -112,9 +112,10 @@ h2 {
   padding-right: 12px;
 }
 .plan-name {
-  min-width: 0;
+  min-width: clamp(0px, 100% - 104px, 22ch);
 }
 .plan-name input {
+  width: 100%;
   max-width: 100%;
 }
 .project-back {
@@ -1605,6 +1606,11 @@ dialog form > label {
   }
   .view-options {
     gap: 8px;
+  }
+}
+@media (max-width: 940px) {
+  .topbar .brand span {
+    display: none;
   }
 }
 @media (max-width: 800px) {
