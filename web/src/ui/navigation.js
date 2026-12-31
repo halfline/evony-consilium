@@ -5,6 +5,7 @@ const SCREENS = new Set([
   "player",
   "subcities",
   "maps",
+  "reports",
   "formation",
 ]);
 export function parseRoute(hash) {

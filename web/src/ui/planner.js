@@ -14,6 +14,7 @@ import { createPlayerWorkflow } from "./player-workflow.js";
 import { PlacementSelection } from "../application/placement-selection.js";
 import { TeamStore } from "../application/team-store.js";
 import { createTeamScreen } from "./team-screen.js";
+import { createBattleReports } from "./battle-reports.js";
 import { createMapsScreen } from "./maps-screen.js";
 import { createMapPlan, removeMapPlan } from "../domain/map-plans.js";
 import { createPlannerScreens } from "./planner-screens.js";
@@ -64,6 +65,7 @@ export function createPlanner(
       navigation?.changed();
       if (!renderer) return;
       mapInteraction?.cancel();
+      if (!screens.isReports()) reports.leave();
       if (screens.isProject()) {
         resetPending();
         teamScreen.render();
@@ -72,6 +74,11 @@ export function createPlanner(
       if (screens.isSubcities()) {
         resetPending();
         subcitiesScreen.render();
+        return;
+      }
+      if (screens.isReports()) {
+        resetPending();
+        reports.enter();
         return;
       }
       if (screens.isMaps()) {
@@ -142,6 +149,16 @@ export function createPlanner(
     addSubcity: subcitiesScreen.add,
     context: () => workspace?.key(),
     status: (...args) => toast(...args),
+  });
+  const reports = createBattleReports({
+    root: $("reports-screen"),
+    getPlan,
+    getWorkspace: () => workspace,
+    expired: () => projects.show("login"),
+    openPlayer: (id) => {
+      select(id);
+      screens.show("player");
+    },
   });
   const mapsScreen = wireMapsScreen();
   function wireMapsScreen() {
@@ -578,7 +595,9 @@ export function createPlanner(
       await workspace.notes.autosave();
       if (workspace.healthy()) await workspace.autosave();
     },
+    closed: reports.reset,
     opened: () => {
+      if (location.hash === "#screen=reports") screens.show("reports");
       opening = false;
       navigation.opened();
     },

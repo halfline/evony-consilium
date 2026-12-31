@@ -68,6 +68,7 @@ for (const path of [
   "styles/planner-screens.css",
   "styles/polish.css",
   "styles/notes.css",
+  "styles/reports.css",
   "app.js",
 ]) {
   const attribute = path.endsWith(".css") ? "href" : "src";

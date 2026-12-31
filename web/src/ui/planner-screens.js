@@ -45,6 +45,7 @@ export function createPlannerScreens(
     $("players-search-control").hidden = screen !== "players";
     $("subcity-filters").hidden = screen !== "subcities";
     $("formation-screen").hidden = screen !== "formation";
+    $("reports-screen").hidden = screen !== "reports";
     $("maps-screen").hidden = screen !== "maps";
     $("subcities-screen").hidden = screen !== "subcities";
     for (const button of root.querySelectorAll("[data-screen]")) {
@@ -72,6 +73,7 @@ export function createPlannerScreens(
     isPlayers: () =>
       current === "players" || current === "alts" || current === "player",
     isPlayer: () => current === "player",
+    isReports: () => current === "reports",
     isMaps: () => current === "maps",
     isSubcities: () => current === "subcities",
   };

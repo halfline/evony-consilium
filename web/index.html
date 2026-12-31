@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="styles/planner-screens.css" />
     <link rel="stylesheet" href="styles/polish.css" />
     <link rel="stylesheet" href="styles/notes.css" />
+    <link rel="stylesheet" href="styles/reports.css" />
     <link rel="icon" type="image/svg+xml" href="assets/branding/favicon.svg" />
   </head>
   <body>
@@ -329,6 +330,13 @@
         <button data-screen="subcities" aria-pressed="false">Subcities</button>
         <button data-screen="maps" aria-pressed="false">
           <span id="maps-return-arrow" aria-hidden="true" hidden>← </span>Maps
+        </button>
+        <button
+          data-screen="reports"
+          aria-pressed="false"
+          aria-label="Battle Reports"
+        >
+          <span>Battle </span>Reports
         </button>
         <label id="players-search-control" class="tab-search">
           <svg
@@ -1034,6 +1042,114 @@
             </form>
           </section>
         </div>
+      </section>
+      <section
+        id="reports-screen"
+        class="players-screen"
+        aria-label="Battle Reports"
+        hidden
+      >
+        <div class="collection-heading">
+          <div>
+            <span class="eyebrow">Battlefield mail</span>
+            <h1>Battle Reports</h1>
+            <p class="muted">
+              Scan a recording, review rally members and export battle data.
+            </p>
+          </div>
+        </div>
+        <datalist id="report-roster"></datalist>
+        <div class="grid">
+          <section>
+            <div id="report-drop">
+              <svg
+                viewBox="0 0 56 56"
+                width="54"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="4" y="8" width="48" height="39" rx="6" />
+                <path
+                  d="M5 17h46M14 9v8m10-8v8m10-8v8m10-8v8M28 39V24m-7 7 7-7 7 7"
+                />
+              </svg>
+              <strong id="report-fileName"
+                >Drop a recording or <em>browse files</em></strong
+              >
+              <small id="report-meta"
+                >MP4, MOV, WebM or MKV · Up to 4 GiB</small
+              >
+              <input
+                type="file"
+                id="report-file"
+                accept="video/*,.mkv"
+                aria-label="Choose recording"
+              />
+            </div>
+            <p id="report-sharing" class="privacy"></p>
+            <video hidden controls playsinline></video>
+            <div class="line" style="margin-top: 22px">
+              <small>Runs in this browser</small>
+              <button class="primary" id="report-run" disabled>
+                Extract JSON →
+              </button>
+            </div>
+            <div id="report-status" role="status"></div>
+            <progress hidden></progress>
+          </section>
+          <section>
+            <h2>Recording a battle</h2>
+            <ol>
+              <li>
+                Record your screen as you scroll through Battlefield mail. You
+                can leave other footage in the video.
+              </li>
+              <li>
+                Open any battles you want to explore. Visit buffs, generals and
+                rally members in any order.
+              </li>
+              <li>
+                Check names against your roster. Select a matching player to
+                open their profile.
+              </li>
+            </ol>
+            <p class="privacy">
+              Video stays on this device. The first scan downloads about 38 MB
+              of recognition tools. Use a desktop browser for long recordings.
+            </p>
+          </section>
+        </div>
+        <section id="report-output" hidden>
+          <div class="line">
+            <h2>Extraction results</h2>
+            <button class="primary" id="report-save">Download JSON ↓</button>
+          </div>
+          <div class="line">
+            <small id="report-sync" role="status"></small>
+            <button id="report-retry" hidden>Retry save</button>
+          </div>
+          <div id="report-list"></div>
+          <small
+            >Edit names before downloading. Remember name saves the name and
+            nameplate in this browser for this team. Forget restores the scanned
+            name. Check OCR names, numbers and unidentified rows before using
+            the data.</small
+          >
+          <details>
+            <summary>Preview JSON</summary>
+            <pre id="report-json"></pre>
+          </details>
+        </section>
+        <section id="report-history">
+          <div class="line">
+            <h2>Team report history</h2>
+            <button id="report-refresh">Refresh</button>
+          </div>
+          <div id="report-history-list">Loading reports…</div>
+        </section>
       </section>
       <section id="maps-screen" class="players-screen" aria-label="Maps" hidden>
         <div class="players-workspace">

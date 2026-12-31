@@ -16,6 +16,55 @@ npm run dev
 
 Open `http://127.0.0.1:4173`. The entry flow is Google sign-in → team selector → Team dashboard. Configure the public OAuth client ID, Google Picker API key and Cloud project number as described in [Google Drive setup](docs/google-drive.md), and publish the OAuth app to production. The app uses the non-sensitive `drive.file` permission; shared project folders and their existing files are explicitly authorized with Google Picker. No backend or game account is needed. New teams start empty. Remembered teams appear in the default Your teams tab; Open team is the default when there are none.
 
+## Battle Reports
+
+Sign in with Google, open a team and select **Battle Reports** (**Reports** on
+small screens). The `reports/` link takes you through the same steps. Choose a screen recording of Evony’s English Battlefield
+mail and select **Extract JSON**. Open the reports, buff pages and marches
+you want included while recording. Keep the full game screen visible.
+There is no required resolution, pause or order.
+
+The browser decodes the recording with WebCodecs and runs the scanner in a
+worker. The first scan loads about 38 MB of tools from the site. Use a desktop
+browser with enough memory for long recordings. Codec support depends on the
+browser and operating system. Try an H.264 MP4 or VP8 WebM if decoding fails.
+
+Use the timestamps, nameplates and stitched images to check individual
+players. Name suggestions come from your team roster. When a name matches
+exactly one player, **View player** opens their profile. You can switch tabs
+without losing results. Leaving the team or signing out clears the local preview.
+
+Team editors with permission to create files in the team’s Drive folder automatically
+save extracted reports, visible mailbox entries and name edits there. The video,
+stitched images and nameplates stay local. Wait for **Saved to team history**
+before leaving. If saving fails, select **Retry save** or download the JSON.
+Viewers can scan and download locally.
+
+**Team report history** lists imports accessible to your Google account. Share
+the folder with teammates who need access. Select **Refresh** to see new imports.
+Expand a battle to inspect its data, open linked players or download the full
+import. Matching titles and battle times group captures together. Exact repeat
+imports with different video timestamps are skipped. Without a title or battle
+time, only matching report content is grouped.
+
+**Remember name** stores a correction for this account and team in the current browser.
+**Forget** restores the scanned name. **Download JSON** exports the results
+without the images. Saved imports are separate from team and player files.
+
+The export separates visible mailbox entries from opened reports. Each report
+can include the battle time, summary, buffs, screen text and participants.
+A participant’s `troops` include traps and towers. Each entry under
+`subordinate_cities` has its own troop list. Missing headings, motion blur and
+gaps in the scroll can leave data missing or assigned to the wrong group.
+Check readings before relying on totals.
+
+Both `npm run dev` and `npm run build` prepare the runtime. Pyodide, Tesseract
+and Mediabunny come from npm. The build downloads the NumPy, Pillow and OpenCV
+wheels listed in Pyodide’s lockfile and checks their hashes before caching
+them under `.asset-cache/reports`. It also verifies and caches the English
+model from Tesseract’s `tessdata_fast` release 4.1.0. GitHub Pages serves
+the finished files.
+
 ## Delegating player editing
 
 New teams use `Team - <name>.team.consilium.json`; profiles use `Player - <name>.player.consilium.json`. Picker uses a list so names stay visible. Each file list includes existing JSON files and the new Drive types together, with a filename search for team or player documents. Existing files need no manual renaming and adopt the new name/type on their next save.

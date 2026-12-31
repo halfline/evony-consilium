@@ -17,7 +17,14 @@ export async function subcities({ browser }) {
     const tabs = await page
       .locator(".workflow-nav > button[data-screen]")
       .evaluateAll((buttons) => buttons.map((button) => button.dataset.screen));
-    assert.deepEqual(tabs, ["project", "players", "alts", "subcities", "maps"]);
+    assert.deepEqual(tabs, [
+      "project",
+      "players",
+      "alts",
+      "subcities",
+      "maps",
+      "reports",
+    ]);
     await page.locator('[data-screen="subcities"]').click();
     assert.equal(await page.locator("#subcities-screen").isVisible(), true);
     assert.equal(

@@ -1,3 +1,4 @@
+import { battleReports } from "./browser/battle-reports.js";
 import { playerImport } from "./browser/player-import.js";
 import { playerNotes } from "./browser/notes.js";
 import { unattendedSync } from "./browser/apps-script.js";
@@ -103,6 +104,7 @@ try {
   await teamImprovements({ browser });
   await visualPolish({ browser });
   await unconfiguredDeployment({ browser });
+  await battleReports({ browser });
   await unavailableResources({ browser });
   assert.deepEqual(errors, []);
   assert.deepEqual(badResponses, []);

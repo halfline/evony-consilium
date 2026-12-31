@@ -14,6 +14,7 @@ export class TeamEntry {
     workspace,
     status,
     opened = () => {},
+    closed = () => {},
     capturePending = () => {},
     autosave = async () => {},
     initialTeam = null,
@@ -25,6 +26,7 @@ export class TeamEntry {
       workspace,
       status,
       opened,
+      closed,
       capturePending,
       autosave,
       initialTeam,
@@ -70,6 +72,7 @@ export class TeamEntry {
     });
   }
   show(screen) {
+    if (screen !== "planner") this.closed();
     clearInterval(this.remoteTimer);
     if (screen === "planner")
       this.remoteTimer = setInterval(() => this.background(), 30000);

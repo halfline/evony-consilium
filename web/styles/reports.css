@@ -1,0 +1,233 @@
+#reports-screen {
+  --ink: var(--text);
+  --edge: var(--line);
+  .line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  small,
+  summary {
+    color: var(--muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+  section {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    padding: 24px;
+    min-width: 0;
+  }
+  h2 {
+    margin: 0;
+    font-size: 26px;
+  }
+  svg {
+    color: var(--gold);
+  }
+  .collection-heading p {
+    margin: 0;
+  }
+  #report-drop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px 12px;
+    min-height: 245px;
+    border: 1px dashed #718675;
+    border-radius: 11px;
+    background: radial-gradient(ellipse at center, #2a4032, #17241d);
+    overflow: hidden;
+  }
+  #report-drop:hover,
+  #report-drop.over,
+  #report-drop:focus-within {
+    border-color: var(--gold);
+  }
+  input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  #report-fileName {
+    margin: 14px 0 3px;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  em {
+    color: var(--gold);
+    font-style: normal;
+  }
+  ol {
+    padding: 0;
+    list-style: none;
+    counter-reset: num;
+    margin-bottom: 0;
+  }
+  li {
+    counter-increment: num;
+    display: flex;
+    font-size: 15px;
+    gap: 14px;
+    margin-top: 22px;
+    color: #c3d0c4;
+  }
+  li:before {
+    content: "0" counter(num);
+    font: 14px monospace;
+    color: var(--gold);
+    padding-top: 4px;
+  }
+  #report-status {
+    margin: 14px 0 0;
+    color: var(--gold);
+    font-size: 14px;
+  }
+  progress {
+    width: 100%;
+    accent-color: var(--gold);
+  }
+  #report-output {
+    margin: 24px 0 70px;
+  }
+  pre {
+    max-height: 450px;
+    overflow: auto;
+    padding: 18px;
+    background: #141b18;
+    border-radius: 8px;
+    font: 13px/1.6 monospace;
+    color: #bcdecf;
+  }
+  summary {
+    cursor: pointer;
+    padding: 12px 0;
+  }
+  article {
+    border-top: 1px solid var(--edge);
+    margin: 20px 0;
+    padding-top: 16px;
+  }
+  article input {
+    font: inherit;
+    padding: 8px;
+    width: 170px;
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    background: #141b18;
+    margin-right: 8px;
+  }
+  article button {
+    background: #2a3930;
+    color: var(--ink);
+    margin: 10px 8px 0 0;
+    text-align: left;
+  }
+  article details {
+    margin: 0 0 10px;
+  }
+  article summary,
+  article a {
+    color: var(--gold);
+    font-size: 14px;
+  }
+  article img {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    margin: 10px auto 20px;
+  }
+  article .scroll {
+    max-height: 65vh;
+    overflow: auto;
+    background: #141b18;
+    padding: 12px;
+  }
+  video {
+    width: 100%;
+    max-height: 360px;
+    background: #0d1317;
+    border-radius: 8px;
+    margin-top: 15px;
+  }
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    section {
+      padding: 18px;
+    }
+  }
+  .plate {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 12px;
+  }
+  .plate img {
+    width: auto;
+    max-width: 100%;
+    max-height: 44px;
+    margin: 0;
+    border-radius: 5px;
+  }
+  .plate button {
+    font-size: 13px;
+    padding: 7px 10px;
+    margin: 0;
+  }
+
+  #report-status {
+    overflow-wrap: anywhere;
+  }
+  #report-drop input:disabled {
+    cursor: wait;
+  }
+  details[open] summary {
+    color: var(--gold);
+  }
+  .privacy {
+    margin: 20px 0 0;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .workflow-nav [data-screen="reports"] span {
+    display: none;
+  }
+  .workflow-nav > button[data-screen] {
+    font-size: 12px;
+    padding-inline: 2px;
+    flex: 1 0 auto;
+  }
+}
+#report-history {
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+#report-history-list {
+  margin-top: 16px;
+  > details {
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  article > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+  }
+}

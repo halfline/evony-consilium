@@ -2263,6 +2263,7 @@ dialog form > label {
     #alts-screen,
     #subcities-screen,
     #maps-screen,
+    #reports-screen,
     #player-screen
   ):not([hidden]) {
     animation: reveal-surface 180ms ease-out both;
