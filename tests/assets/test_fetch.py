@@ -28,3 +28,24 @@ class FetchSelectionTest(unittest.TestCase):
         self.assertIn("dep-b", full)
         self.assertIn("map-data", direct)
         self.assertTrue({"mainui", "ui-icon-menu", "ui-army-icon-early"} <= direct)
+
+
+class CatalogConfigTest(unittest.TestCase):
+    def test_packaged_snapshot_supplies_catalog_inputs(self):
+        from importlib.resources import files
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from consilium_assets.fetch import extract_config
+        from consilium_assets.prefab_catalog import configuration_records, upgrade_tiers
+        from consilium_assets.snapshot import SNAPSHOT, parse_language
+        from consilium_assets.subcity_catalog import subcity_requests
+
+        archive = files("consilium_assets").joinpath(f"catalog-{SNAPSHOT}.zip")
+        with TemporaryDirectory() as directory:
+            config = Path(directory)
+            extract_config(archive.read_bytes(), config)
+            language = parse_language((config / "en-US.bytes").read_text())
+            self.assertEqual(len(configuration_records(config, language)), 250)
+            self.assertEqual(len(upgrade_tiers(config)), 73)
+            self.assertEqual(len(subcity_requests(config, language)), 84)

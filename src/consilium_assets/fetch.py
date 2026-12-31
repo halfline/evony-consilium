@@ -17,6 +17,7 @@ from consilium_assets.snapshot import (
     CONFIG_ARCHIVE,
     ENGLISH_ARCHIVE,
     RESOURCE_MANIFEST,
+    SNAPSHOT,
 )
 
 DIRECT_BUNDLES = {
@@ -113,10 +114,24 @@ def fetch_snapshot(cache, *, all_dependencies=False):
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         for name in pool.map(fetch, sorted(names)):
             print("Fetched", name, flush=True)
-    for path in (CONFIG_ARCHIVE, ENGLISH_ARCHIVE):
-        with zipfile.ZipFile(io.BytesIO(get(path))) as archive:
-            for name in archive.namelist():
-                if name.endswith(".bytes") and not name.endswith("/"):
-                    (root / "config" / Path(name).name).write_bytes(archive.read(name))
+    paths = (CONFIG_ARCHIVE, ENGLISH_ARCHIVE)
+    if all((root / Path(path).name).is_file() for path in paths):
+        for path in paths:
+            extract_config(get(path), root / "config")
+    else:
+        archive = Path(__file__).with_name(f"catalog-{SNAPSHOT}.zip")
+        data = archive.read_bytes()
+        extract_config(data, root / "config")
+        sources[archive.name] = {
+            "bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        }
     write_json(root / "sources.json", sources)
     return len(names)
+
+
+def extract_config(data, directory):
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        for name in archive.namelist():
+            if name.endswith(".bytes"):
+                (directory / Path(name).name).write_bytes(archive.read(name))

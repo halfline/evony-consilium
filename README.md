@@ -135,7 +135,7 @@ The included `.github/workflows/pages.yml` builds and deploys pushes to `master`
 
 See [the asset investigation](docs/asset-research.md) for verified URLs, findings, limitations, and how to obtain newer resources from an installed client.
 
-The current downloader uses public CDN manifests and configuration archives; no installed game is required. The legacy extractor supplies background and resource tiles, followed by the current castle extractor. Run `npm install` first for the offline Spine renderer. The deployed app has no Spine runtime dependency. Use Python 3.12 and a separate virtual environment. The editable install provides the `consilium_assets` package imported by the extraction scripts, including UnityPy 1.25.4, Pillow, Brotli, and NumPy:
+The downloader uses public CDN manifests and graphics bundles. The CDN no longer serves the configuration archives for snapshot 397319. Fresh builds use the catalog fields and English labels in `src/consilium_assets/catalog-397319.zip`. If both original archives are in `.asset-cache/current`, the downloader extracts those instead. After extracting the originals, run `.venv/bin/python scripts/pack-catalog-config.py` to regenerate the subset. The legacy extractor supplies background and resource tiles, followed by the current castle extractor. Run `npm install` first for the offline Spine renderer. The deployed app has no Spine runtime dependency. Use Python 3.12 and a separate virtual environment. The editable install provides the `consilium_assets` package imported by the extraction scripts, including UnityPy 1.25.4, Pillow, Brotli, and NumPy:
 
 ```sh
 uv venv --python 3.12 .venv
