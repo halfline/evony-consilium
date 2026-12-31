@@ -21,7 +21,7 @@
     "@pixi-spine/runtime-3.8": "^4.0.6",
     "esbuild": "0.28.2",
     "mediabunny": "1.66.8",
-    "playwright": "1.56.1",
+    "playwright": "1.66.1",
     "prettier": "3.6.2",
     "pyodide": "0.29.3",
     "tesseract.js-core": "6.1.2"
