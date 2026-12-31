@@ -23,7 +23,7 @@ import {
 } from "../../domain/drive-documents.js";
 const API = "https://www.googleapis.com/drive/v3";
 const FIELDS =
-  "id,name,mimeType,version,parents,ownedByMe,capabilities(canEdit,canAddChildren,canShare,canCopy),webViewLink,resourceKey";
+  "id,name,mimeType,version,parents,appProperties,ownedByMe,capabilities(canEdit,canAddChildren,canShare,canCopy),webViewLink,resourceKey";
 export const isFileAccessError = (error) =>
   error.status === 404 ||
   (error.status === 403 &&
