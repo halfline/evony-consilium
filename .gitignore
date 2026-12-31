@@ -16,3 +16,4 @@ secrets/
 # Download-derived resources; maintained branding stays in source control.
 /web/assets/*
 !/web/assets/branding/
+/web/reports/runtime/

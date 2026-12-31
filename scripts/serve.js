@@ -1,10 +1,14 @@
+import { prepareReportRuntime } from "./report-runtime.js";
 import { policyPage } from "./policy-pages.js";
 import { browserConfigModule } from "./browser-config.js";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 const root = resolve(process.env.SERVE_DIR || "web");
+let reportRuntime;
 const types = {
+  ".mjs": "text/javascript",
+  ".wasm": "application/wasm",
   ".html": "text/html",
   ".js": "text/javascript",
   ".css": "text/css",
@@ -18,6 +22,16 @@ http
       const pathname = decodeURIComponent(
         new URL(req.url, "http://localhost").pathname,
       );
+      if (root === resolve("web") && pathname.startsWith("/reports/runtime/")) {
+        reportRuntime ??= prepareReportRuntime("web/reports/runtime").catch(
+          (error) => {
+            reportRuntime = undefined;
+            console.error(error);
+            throw error;
+          },
+        );
+        await reportRuntime;
+      }
       if (pathname === "/google-config.js" && root === resolve("web")) {
         res.setHeader("Content-Type", "text/javascript; charset=utf-8");
         res.end(browserConfigModule());

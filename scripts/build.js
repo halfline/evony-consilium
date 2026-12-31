@@ -1,3 +1,4 @@
+import { prepareReportRuntime } from "./report-runtime.js";
 import { policyPage } from "./policy-pages.js";
 import { browserConfigModule } from "./browser-config.js";
 import { prepareAssets } from "./assets.js";
@@ -41,6 +42,7 @@ await cp("web", "dist", {
   recursive: true,
   filter: (source) => {
     const path = resolve(source);
+    if (path === resolve("web/reports/runtime")) return false;
     return (
       !path.startsWith(assets + sep) ||
       path === branding ||
@@ -76,6 +78,7 @@ for (const path of [
 }
 await writeFile("dist/index.html", index);
 await prepareAssets("dist/assets");
+await prepareReportRuntime("dist/reports/runtime");
 await Promise.all([
   writeFile("dist/privacy.html", await policyPage("PRIVACY.md")),
   writeFile("dist/terms.html", await policyPage("TERMS.md")),
