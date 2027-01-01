@@ -62,10 +62,10 @@ export function createPlanner(
   const screens = createPlannerScreens(
     $("planner"),
     () => {
+      if (renderer && reports.route()) reports.show(null);
       navigation?.changed();
       if (!renderer) return;
       mapInteraction?.cancel();
-      if (!screens.isReports()) reports.leave();
       if (screens.isProject()) {
         resetPending();
         teamScreen.render();
@@ -152,6 +152,8 @@ export function createPlanner(
   });
   const reports = createBattleReports({
     root: $("reports-screen"),
+    tab: $("reports-tab"),
+    changed: () => navigation.changed(),
     getPlan,
     getWorkspace: () => workspace,
     expired: () => projects.show("login"),
@@ -555,6 +557,7 @@ export function createPlanner(
       resourceKey: workspace.sync.file?.resourceKey || null,
       screen: screens.current(),
       player: screens.isPlayer() ? placement.id : null,
+      report: screens.isReports() ? reports.route() : null,
       ...(screens.isPlayer() ? players.noteRoute() : {}),
       map: screens.current() === "formation" ? getPlan().activeMapId : null,
     }),
@@ -571,6 +574,7 @@ export function createPlanner(
         placement.id = route.player;
       }
       screens.show(route.screen);
+      if (route.screen === "reports") reports.show(route.report);
       if (route.screen === "player") players.openNoteLink(route);
     },
   });

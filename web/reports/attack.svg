@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <g id="blade" stroke="#523c29" stroke-linejoin="round" stroke-width="2">
+      <path d="M42 62V15L48 3l6 12v47" fill="#f0efe0"/>
+      <path d="M48 5v57h5V16" fill="#98afad" stroke="none"/>
+      <path d="M44 67h8v19h-8z" fill="#ab5835"/>
+      <path d="m32 67 4-7 12 2 12-2 4 7-16 2zM43 85l5-3 5 3v5l-5 3-5-3z" fill="#ecc276"/>
+      <circle cx="48" cy="65" r="4" fill="#be522f"/>
+    </g>
+  </defs>
+  <use href="#blade" transform="rotate(-44 48 49)"/>
+  <use href="#blade" transform="rotate(44 48 49)"/>
+</svg>

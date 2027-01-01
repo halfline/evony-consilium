@@ -1147,19 +1147,19 @@
   padding: 6px 10px;
 }
 
-#player-screen .player-heading {
+:is(#player-screen, #reports-screen) .player-heading {
   justify-content: flex-start;
   gap: 16px;
   margin-bottom: 24px;
 }
-#player-screen .player-heading .avatar-choice {
+:is(#player-screen, #reports-screen) .player-heading .avatar-choice {
   width: 64px;
   height: 64px;
   padding: 3px;
   border: 1px solid #cbb47760;
   background: #223329;
 }
-#player-screen .player-heading h2 {
+:is(#player-screen, #reports-screen) .player-heading h2 {
   margin: 0;
   overflow-wrap: anywhere;
 }

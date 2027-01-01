@@ -16,9 +16,9 @@ Player and alt notes contain the titles and free-form text you enter, their auth
 
 Player progress records contain historical statistic values, observation dates, creation/edit dates, the recording or editing account identifier, and optional notes. Backdated entries retain the date entered for the observation separately from the date the record was created. Removed entries remain stored to synchronize removals and permit restoration; they are excluded from graphs and the normal history list. History follows the player profile into its shared team cache and exports.
 
-Battle Reports processes recordings in your browser. For team editors, Consilium automatically saves extracted data, including visible mailbox entries, report text, troop details, player names, roster links and name edits, in the team’s Google Drive folder. Each import records the time and the importer’s Google email address or account identifier. Anyone with access to the files can read that information. Manage sharing and deletion in Drive. Viewers can scan and download results locally. Recordings, stitched images and nameplates stay on the device.
+Battle Reports processes recordings in your browser. For team editors, Consilium automatically saves extracted data, including visible mailbox entries, report text, troop details, player names and roster links, in the team’s Google Drive folder. Each import records the time and the importer’s Google email address or account identifier. Anyone with access to the files can read that information. Manage sharing and deletion in Drive. Viewers can review their scans locally until they leave the team or sign out. Recordings and images stay on the device.
 
-Choosing **Remember name** saves the name, nameplate image and a visual fingerprint in this browser’s site storage. The scanner uses corrections for the signed-in account and current team. Corrections remain in browser storage after sign-out and can be read by anyone with access to that storage. Use **Forget** on a matching nameplate to remove a correction or clear site data to remove all saved corrections.
+Name corrections saved in earlier versions can include names, nameplate images and visual fingerprints. These remain in browser storage after sign-out. Clear site data to remove them.
 
 ## How information is used
 

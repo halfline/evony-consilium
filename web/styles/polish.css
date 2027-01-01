@@ -815,7 +815,7 @@ h2 {
   background: var(--panel);
   border-color: var(--line);
 }
-#player-screen .inspector-heading h2 {
+:is(#player-screen, #reports-screen) .inspector-heading h2 {
   font-size: 36px;
 }
 .player-heading {
@@ -2066,7 +2066,7 @@ dialog form > label {
   #player-screen .inspector {
     padding: 18px;
   }
-  #player-screen .inspector-heading h2 {
+  :is(#player-screen, #reports-screen) .inspector-heading h2 {
     font-size: 32px;
   }
   .player-heading {

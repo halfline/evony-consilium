@@ -19,8 +19,9 @@ Open `http://127.0.0.1:4173`. The entry flow is Google sign-in → team selector
 ## Battle Reports
 
 Sign in with Google, open a team and select **Battle Reports** (**Reports** on
-small screens). The `reports/` link takes you through the same steps. Choose a screen recording of Evony’s English Battlefield
-mail and select **Extract JSON**. Open the reports, buff pages and marches
+small screens). The `reports/` link takes you through the same steps. Select **＋** in the grid
+and choose a screen recording of Evony’s English Battlefield mail. The scan
+starts automatically. Open the reports, buff pages and marches
 you want included while recording. Keep the full game screen visible.
 There is no required resolution, pause or order.
 
@@ -29,34 +30,24 @@ worker. The first scan loads about 38 MB of tools from the site. Use a desktop
 browser with enough memory for long recordings. Codec support depends on the
 browser and operating system. Try an H.264 MP4 or VP8 WebM if decoding fails.
 
-Use the timestamps, nameplates and stitched images to check individual
-players. Name suggestions come from your team roster. When a name matches
-exactly one player, **View player** opens their profile. You can switch tabs
-without losing results. Leaving the team or signing out clears the local preview.
+A single report opens directly. For recordings with several battles, choose a
+report from **Attack** or **Defense**. **Other** appears for unclassified battles
+and mailbox-only imports. Reports with the same title and battle time share a
+tile. Use the recording selector to switch between them.
 
-Team editors with permission to create files in the team’s Drive folder automatically
-save extracted reports, visible mailbox entries and name edits there. The video,
-stitched images and nameplates stay local. Wait for **Saved to team history**
-before leaving. If saving fails, select **Retry save** or download the JSON.
-Viewers can scan and download locally.
+**Overview** compares both sides, including reinforcements and generals.
+**Buffs** and **Debuffs** use the troop columns from player profiles.
+Select a player or subcity to see the recorded troop counts by tier.
+**View player** opens a matching roster profile. Sections appear when
+the recording contains the relevant data. A dash means a value is missing.
+Motion blur and gaps in the recording can leave totals incomplete.
 
-**Team report history** lists imports accessible to your Google account. Share
-the folder with teammates who need access. Select **Refresh** to see new imports.
-Expand a battle to inspect its data, open linked players or download the full
-import. Matching titles and battle times group captures together. Exact repeat
-imports with different video timestamps are skipped. Without a title or battle
-time, only matching report content is grouped.
-
-**Remember name** stores a correction for this account and team in the current browser.
-**Forget** restores the scanned name. **Download JSON** exports the results
-without the images. Saved imports are separate from team and player files.
-
-The export separates visible mailbox entries from opened reports. Each report
-can include the battle time, summary, buffs, screen text and participants.
-A participant’s `troops` include traps and towers. Each entry under
-`subordinate_cities` has its own troop list. Missing headings, motion blur and
-gaps in the scroll can leave data missing or assigned to the wrong group.
-Check readings before relying on totals.
+Team editors with permission to create files in the team’s Drive folder
+automatically save imports there, separately from team and player files.
+Share the folder with teammates who need access. Select **Refresh** for new
+imports. Exact repeat imports are skipped even if the video timestamps differ.
+If saving fails, use **Retry save** before leaving the team. Viewers can
+review their own scans until they leave the team or sign out.
 
 Both `npm run dev` and `npm run build` prepare the runtime. Pyodide, Tesseract
 and Mediabunny come from npm. The build downloads the NumPy, Pillow and OpenCV
