@@ -123,15 +123,12 @@ export class ReportHistory {
     const existing =
       previous?.data || entries.find((e) => e.importId === importId);
 
-    if (
-      !existing &&
-      entries.some(
-        (e) =>
-          e.originalFingerprint === fingerprint ||
-          e.fingerprint === fingerprint,
-      )
-    )
-      return { entries, duplicate: true };
+    const duplicate = entries.find(
+      (e) =>
+        e.originalFingerprint === fingerprint || e.fingerprint === fingerprint,
+    );
+    if (!existing && duplicate)
+      return { entries, duplicate: true, matched: duplicate };
     const data = existing
       ? { ...existing, ...result, fingerprint }
       : {

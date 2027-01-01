@@ -54,7 +54,9 @@ test("overlapping recordings keep distinct data and group matching battles", asy
   const fresh = new ReportHistory(workspace);
   const repeat = structuredClone(result);
   repeat.reports[0].participants[0].seconds = 71;
-  assert.equal((await fresh.save("repeat", repeat)).duplicate, true);
+  const saved = await fresh.save("repeat", repeat);
+  assert.equal(saved.duplicate, true);
+  assert.equal(saved.matched.importId, "first");
   assert.equal(files.size, 1);
   const other = { ...report, battle_time: "2026-08-01 13:00:00" };
   const overlap = {
