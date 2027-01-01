@@ -1,11 +1,8 @@
 from collections import Counter
-import base64
-import io
 import json
 import re
 from pathlib import Path
 
-from js import emit
 from PIL import Image, ImageChops, ImageStat, ImageOps
 from ocr import ocr
 from names import Nameplate, unicode_name
@@ -554,8 +551,7 @@ def merge_fields(target, source):
 
 
 class Scan:
-    def __init__(self, on_stitch=None):
-        self.on_stitch = on_stitch
+    def __init__(self):
         self.reports = []
         self.mailbox = []
         self.plates = {}
@@ -826,7 +822,6 @@ class Scan:
                     name = read_plate(plate.image())
                     if name:
                         player["name"] = name
-                yield dict(nameplate=plate.preview(), player_seconds=player["seconds"])
 
     def flush(self):
         if self.scroll:
@@ -840,27 +835,9 @@ class Scan:
                     march=self.march,
                     offset=self.scroll.top,
                 )
-                if (
-                    self.on_stitch
-                    and image.height >= self.scroll.previous.shape[0] + 260
-                ):
-                    self.on_stitch(self.player["seconds"], image)
             self.march.finish(self.player)
             self.player["troops"].sort(key=lambda row: row["seconds"])
             self.scroll = None
-
-
-def send_stitch(seconds, image):
-    output = io.BytesIO()
-    image.save(output, "JPEG", quality=91)
-    emit(
-        json.dumps(
-            dict(
-                player_seconds=seconds,
-                stitch=base64.b64encode(output.getbuffer()).decode("ascii"),
-            )
-        ),
-    )
 
 
 def summary_names(report):

@@ -3,10 +3,10 @@ import numpy as np
 import cv2
 from js import emit
 from video import Viewport
-from extract import Scan, send_stitch, summary_names
+from extract import Scan, summary_names
 
 viewport = Viewport()
-state = Scan(on_stitch=send_stitch)
+state = Scan()
 
 
 def frame(data, width, height, seconds):
@@ -18,8 +18,7 @@ def frame(data, width, height, seconds):
 
 def finish():
     state.flush()
-    for item in state.finish_names():
-        emit(json.dumps(item))
+    state.finish_names()
     for report in state.reports:
         summary_names(report)
     emit(

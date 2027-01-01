@@ -1,8 +1,6 @@
 """Read gold Battle Details nameplates at the scanner's normalized width."""
 
-import base64
 from functools import lru_cache
-import io
 import unicodedata
 
 import cv2
@@ -41,26 +39,6 @@ class Nameplate:
     def image(self):
         return Image.fromarray(
             np.median(np.stack(self.samples), axis=0).astype(np.uint8)
-        )
-
-    def preview(self):
-        image = self.image()
-        mask = ink(image)
-        box = cv2.boundingRect((mask > 100).astype(np.uint8))
-        x, y, w, h = box
-        thumb = image.crop(
-            (max(0, x - 8), 0, min(image.width, x + w + 8), image.height)
-        )
-        out = io.BytesIO()
-        thumb.save(out, "PNG")
-        # Preserve the width of letters so short words cannot stretch to fit longer ones.
-        sample = cv2.resize(
-            mask[y : y + h, x : x + w], ((w + 1) // 2, 24), interpolation=cv2.INTER_AREA
-        )
-        return dict(
-            image=base64.b64encode(out.getvalue()).decode(),
-            fingerprint=base64.b64encode(sample.tobytes()).decode(),
-            frames=len(self.samples),
         )
 
 
