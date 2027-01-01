@@ -93,7 +93,7 @@ const unsupported =
 self.onmessage = async ({ data: file }) => {
   try {
     postMessage({ status: "Checking video…" });
-    const { Input, ALL_FORMATS, BlobSource, CanvasSink } = await import(
+    const { Input, ALL_FORMATS, BlobSource, VideoSampleSink } = await import(
       root + "mediabunny.mjs"
     );
     const input = new Input({
@@ -108,24 +108,28 @@ self.onmessage = async ({ data: file }) => {
     postMessage({ status: "Loading recognition tools…" });
     importScripts(root + "pyodide.js", root + "tesseract.js");
     const [scanner] = await Promise.all([prepareScanner(), prepareOCR()]);
-    const sink = new CanvasSink(track, {
-      width: Math.min(track.displayWidth, 1920),
-      poolSize: 1,
+    const sink = new VideoSampleSink(track);
+    const width = Math.min(track.displayWidth, 1920);
+    const height = Math.round(
+      (track.displayHeight * width) / track.displayWidth,
+    );
+    const context = new OffscreenCanvas(width, height).getContext("2d", {
+      willReadFrequently: true,
     });
     let i = 0,
       previous,
       decoded = 0;
-    for await (const sample of sink.canvasesAtTimestamps(
-      timestamps(duration),
-    )) {
+    for await (const sample of sink.samplesAtTimestamps(timestamps(duration))) {
       const seconds = i++ / 8;
-      if (!sample || sample.timestamp === previous) continue;
-      previous = sample.timestamp;
-      const { canvas } = sample;
-      const { width, height } = canvas;
-      const pixels = canvas
-        .getContext("2d")
-        .getImageData(0, 0, width, height).data;
+      if (!sample) continue;
+      try {
+        if (sample.timestamp === previous) continue;
+        previous = sample.timestamp;
+        sample.draw(context, 0, 0, width, height);
+      } finally {
+        sample.close();
+      }
+      const pixels = context.getImageData(0, 0, width, height).data;
       const reports = scanner.frame(
         new Uint8Array(pixels.buffer),
         width,
