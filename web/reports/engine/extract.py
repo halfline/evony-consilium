@@ -314,9 +314,12 @@ def overview(im, report):
     ):
         return
     strip = im.crop((410, 620, 670, min(im.height - 175, 2120))).convert("L")
+    strip = strip.resize((TOTAL.width, strip.height))
     score, y = min(
         (
-            distance(strip.crop((0, i - 23, 260, i + 23)).resize(TOTAL.size), TOTAL),
+            distance(
+                strip.crop((0, i - 23, TOTAL.width, i + 23)).resize(TOTAL.size), TOTAL
+            ),
             i + 620,
         )
         for i in range(25, strip.height - 25, 2)
@@ -386,8 +389,13 @@ def section_values(im, report):
     # A swipe can leave the section title visible while the whole-page OCR
     # misses a label or joins two columns.
     gray = im.convert("L")
-    middle = np.asarray(gray)[:, 350:730]
+    middle = cv2.resize(
+        np.asarray(gray.crop((350, 0, 730, gray.height))),
+        (95, gray.height),
+        interpolation=cv2.INTER_AREA,
+    )
     for section, header in SECTION_HEADERS.items():
+        header = cv2.resize(header, (95, header.shape[0]), interpolation=cv2.INTER_AREA)
         _, quality, _, (_, top) = cv2.minMaxLoc(
             cv2.matchTemplate(middle, header, cv2.TM_CCOEFF_NORMED)
         )
