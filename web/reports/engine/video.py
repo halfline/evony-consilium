@@ -73,6 +73,8 @@ class Viewport:
         height = min(4000, round(h * sy) - offset)
         if height < 1160:
             return
+        if width == 1080 and sy == 1 and offset >= 0:
+            return Image.fromarray(view[offset : offset + height])
         normalized = cv2.warpAffine(
             view,
             np.array([[1080 / width, 0, 0], [0, sy, -offset]], float),
