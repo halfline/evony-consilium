@@ -1,4 +1,5 @@
 import unittest
+from consilium_assets.castles import mark_unavailable
 from consilium_assets.prefab_catalog import catalog_entry, decoration_names, excluded_prefab_nodes, prefab_path, prefab_variations
 
 
@@ -8,6 +9,12 @@ class CatalogRuleTest(unittest.TestCase):
             decoration_names("Verona - Dawn (30 days)", None), ("Verona", "Dawn")
         )
         self.assertEqual(decoration_names("Thebes (Permanent)", 2), ("Thebes", "China"))
+
+    def test_missing_art_preserves_a_named_variant(self):
+        asset = {"variantName": "Year's End"}
+        mark_unavailable(asset, "town_cp67")
+        self.assertEqual(asset["variantName"], "Year's End")
+        self.assertTrue(asset["unavailable"])
 
     def test_prefab_path_falls_back_when_the_model_directory_is_absent(self):
         record = {"path": "Prefabs/Castle_Model/Town_Example"}

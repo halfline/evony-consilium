@@ -77,12 +77,13 @@ def fallback_sprite(container, record):
 
 
 def mark_unavailable(asset, basename):
+    if asset["variantName"] == "Standard":
+        asset["variantName"] = basename.removeprefix("town_").title()
     asset.update(
         unavailable=True,
         src="assets/branding/unavailable.svg",
         width=280,
         height=220,
-        variantName=basename.removeprefix("town_").title(),
         renderSource="unavailable",
     )
 
