@@ -244,7 +244,11 @@ def add_rows(im, player, timestamp, *, supplement=False, march=None, offset=0):
             continue
         if march:
             rows = march.collect(im, y, h, offset + y, timestamp)
-            if rows is None:
+            # The same card reappears in overlapping views and in the final mosaic.
+            if rows is None or any(
+                row["tier"] and all(row[key] is not None for key in FIELDS)
+                for row in rows
+            ):
                 continue
         kind, tier = icon(im, y)
         if (
@@ -300,7 +304,12 @@ def portrait_name(im, slot):
 def selected(im):
     for slot, x in enumerate((204, 425, 645, 865), 1):
         arc = im.crop((x - 46, 515, x + 46, 551))
-        if sum(r > 220 and g > 154 and b < 95 for r, g, b in arc.getdata()) > 220:
+        if (
+            cv2.countNonZero(
+                cv2.inRange(np.asarray(arc), (221, 155, 0), (255, 255, 94))
+            )
+            > 220
+        ):
             return slot
     return None
 
@@ -717,10 +726,11 @@ class Scan:
         if not side:
             side = "defender" if "def" in read(im, tab, 7).lower() else "attacker"
         slot = selected(im)
+        cards = list(bands(im, 785, im.height - 45))
         header, header_height = next(
             (
                 (y, h)
-                for y, h in bands(im, 785, im.height - 45)
+                for y, h in cards
                 if h > 255
                 and im.getpixel((948, y + 22))[0] < 178
                 and city_score(im, y) <= 0.67
@@ -792,7 +802,7 @@ class Scan:
             self.scroll.push(view, t)
             self.march = March()
         # A stationary heading can sharpen as video compression settles.
-        for y, h in bands(im, 785, im.height - 45):
+        for y, h in cards:
             if h > 255:
                 self.march.collect(
                     im, y, h, self.scroll.position + y - 795, lambda _: t
