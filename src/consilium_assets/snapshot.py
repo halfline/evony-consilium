@@ -1,8 +1,10 @@
 """Pinned public snapshot shared by the extraction commands."""
 
 import re
+from pathlib import Path
 
 SNAPSHOT = 397319
+SNAPSHOT_CACHE = Path(".asset-cache") / str(SNAPSHOT)
 ANDROID_BASE = "https://emggcdn1.ucimg.co/"
 ANDROID_BUNDLES = ANDROID_BASE + "android/UploadBundles/"
 WEBGL_BUNDLES = "https://ewggcdn.ucimg.co/webgl/WebBuild/StreamingAssets/AssetsBundles/"

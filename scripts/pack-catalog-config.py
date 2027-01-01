@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from consilium_assets.config_protobuf import rows, value
-from consilium_assets.snapshot import SNAPSHOT, parse_language
+from consilium_assets.snapshot import SNAPSHOT, SNAPSHOT_CACHE, parse_language
 
 FIELDS = {
     "CastleDressUpgradeConfig": (101, 102, 104),
@@ -66,4 +66,4 @@ def pack(config, output):
 
 
 if __name__ == "__main__":
-    pack(Path(".asset-cache/current/config"), Path(f"src/consilium_assets/catalog-{SNAPSHOT}.zip"))
+    pack(SNAPSHOT_CACHE / "config", Path(f"src/consilium_assets/catalog-{SNAPSHOT}.zip"))

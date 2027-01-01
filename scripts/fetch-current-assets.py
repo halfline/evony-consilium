@@ -5,11 +5,12 @@ import argparse
 from pathlib import Path
 
 from consilium_assets.fetch import fetch_snapshot
+from consilium_assets.snapshot import SNAPSHOT_CACHE
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cache", type=Path, default=Path(".asset-cache/current"))
+    parser.add_argument("--cache", type=Path, default=SNAPSHOT_CACHE)
     parser.add_argument(
         "--all-dependencies",
         action="store_true",

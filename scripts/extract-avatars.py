@@ -5,15 +5,16 @@ import argparse
 from pathlib import Path
 
 from consilium_assets.avatars import extract_avatars
+from consilium_assets.snapshot import SNAPSHOT_CACHE
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--config", type=Path, default=Path(".asset-cache/current/config")
+        "--config", type=Path, default=SNAPSHOT_CACHE / "config"
     )
     parser.add_argument(
-        "--bundles", type=Path, default=Path(".asset-cache/current/decoded")
+        "--bundles", type=Path, default=SNAPSHOT_CACHE / "decoded"
     )
     parser.add_argument("--output", type=Path, default=Path("web/assets"))
     args = parser.parse_args()

@@ -126,14 +126,14 @@ The included `.github/workflows/pages.yml` builds and deploys pushes to `master`
 
 See [the asset investigation](docs/asset-research.md) for verified URLs, findings, limitations, and how to obtain newer resources from an installed client.
 
-The downloader uses public CDN manifests and graphics bundles. The CDN no longer serves the configuration archives for snapshot 397319. Fresh builds use the catalog fields and English labels in `src/consilium_assets/catalog-397319.zip`. If both original archives are in `.asset-cache/current`, the downloader extracts those instead. After extracting the originals, run `.venv/bin/python scripts/pack-catalog-config.py` to regenerate the subset. The legacy extractor supplies background and resource tiles, followed by the current castle extractor. Run `npm install` first for the offline Spine renderer. The deployed app has no Spine runtime dependency. Use Python 3.12 and a separate virtual environment. The editable install provides the `consilium_assets` package imported by the extraction scripts, including UnityPy 1.25.4, Pillow, Brotli, and NumPy:
+The downloader uses public CDN manifests and graphics bundles. The CDN no longer serves the configuration archives for snapshot 397319. Fresh builds use the catalog fields and English labels in `src/consilium_assets/catalog-397319.zip`. If both original archives are in `.asset-cache/397319`, the downloader extracts those instead. After extracting the originals, run `.venv/bin/python scripts/pack-catalog-config.py` to regenerate the subset. The legacy extractor supplies background and resource tiles, followed by the current castle extractor. Run `npm install` first for the offline Spine renderer. The deployed app has no Spine runtime dependency. Use Python 3.12 and a separate virtual environment. The editable install provides the `consilium_assets` package imported by the extraction scripts, including UnityPy 1.25.4, Pillow, Brotli, and NumPy:
 
 ```sh
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e .
 .venv/bin/python scripts/extract-assets.py --download --bundles-dir .asset-cache/legacy
 .venv/bin/python scripts/fetch-current-assets.py
-.venv/bin/python scripts/extract-current-castles.py --bundles .asset-cache/current/decoded --config .asset-cache/current/config
+.venv/bin/python scripts/extract-current-castles.py --bundles .asset-cache/397319/decoded --config .asset-cache/397319/config
 ```
 
 `npm run assets` runs the acquisition coordinator with `--avatars`, `--terrain`, and `--icons` for local development. `npm run build` runs the same complete sequence in a fresh temporary directory, so an old generated catalog cannot supply missing build inputs. The individual Python commands remain available for investigation.
@@ -194,12 +194,12 @@ The app uses optional Google Fonts for typography, with local system font fallba
 
 Maps use a separate list and editor from Players. Add a map by choosing its type and formation name: Server defaults to **Hive**, and battlefields default to **Rally**. Names can be changed freely. Each map retains its own placements, buildings, tiles, and background while sharing the project’s players. Opening an empty Maps screen starts the Add Map dialog.
 
-Add Player offers castle and avatar pickers side by side. Avatars can be searched by name and filtered by portrait category, and changed later in the Players editor. To regenerate the portrait catalog from the cached snapshot, run `.venv/bin/python scripts/extract-avatars.py --bundles .asset-cache/current/decoded --config .asset-cache/current/config`.
+Add Player offers castle and avatar pickers side by side. Avatars can be searched by name and filtered by portrait category, and changed later in the Players editor. To regenerate the portrait catalog from the cached snapshot, run `.venv/bin/python scripts/extract-avatars.py --bundles .asset-cache/397319/decoded --config .asset-cache/397319/config`.
 
 To regenerate terrain after fetching the pinned bundles:
 
 ```sh
-python scripts/extract-terrain.py --bundles .asset-cache/current/decoded
+python scripts/extract-terrain.py --bundles .asset-cache/397319/decoded
 ```
 
 The terrain extractor uses the same `consilium-assets` install as the castle extractor.

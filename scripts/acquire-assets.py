@@ -10,6 +10,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from consilium_assets.snapshot import SNAPSHOT
+
 SCRIPTS = Path(__file__).resolve().parent
 
 
@@ -31,7 +33,7 @@ def main():
     parser.add_argument("--terrain", action="store_true")
     parser.add_argument("--icons", action="store_true")
     args = parser.parse_args()
-    current = args.cache / "current"
+    current = args.cache / str(SNAPSHOT)
     run(
         "extract-assets.py",
         "--download",
