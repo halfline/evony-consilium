@@ -80,7 +80,9 @@ def atlas():
     chars = []
     ratios = []
     vectors = []
-    from js import renderGlyph
+    from js import renderGlyphs
+
+    candidates = []
 
     for low, high in [
         (33, 0x52F),
@@ -96,8 +98,15 @@ def atlas():
             c = chr(code)
             if unicodedata.category(c)[0] not in "SLNP":
                 continue
-            bitmap = renderGlyph(c).to_py()
-            glyph = shape(np.asarray(bitmap).reshape(64, 64))
+            candidates.append(c)
+    # Read one sheet at a time across the JS boundary. Keep duplicate glyphs
+    # in the ranking so missing-font placeholders remain ambiguous.
+    for index in range(0, len(candidates), 256):
+        batch = candidates[index : index + 256]
+        pixels = np.asarray(renderGlyphs("".join(batch)).to_py())
+        tiles = pixels.reshape(-1, 64, 16, 64).transpose(0, 2, 1, 3).reshape(-1, 64, 64)
+        for c, tile in zip(batch, tiles):
+            glyph = shape(tile)
             if glyph is None:
                 continue
             ratio, v = glyph

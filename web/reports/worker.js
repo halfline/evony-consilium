@@ -31,16 +31,27 @@ async function prepareOCR() {
   };
 }
 
-const glyphs = new OffscreenCanvas(64, 64).getContext("2d", {
+const glyphs = new OffscreenCanvas(1024, 1024).getContext("2d", {
   willReadFrequently: true,
 });
 glyphs.font = "40px sans-serif";
 glyphs.textAlign = "center";
-self.renderGlyph = (character) => {
-  glyphs.clearRect(0, 0, 64, 64);
-  glyphs.fillText(character, 32, 46);
-  const { data } = glyphs.getImageData(0, 0, 64, 64);
-  const alpha = new Uint8Array(4096);
+self.renderGlyphs = (characters) => {
+  const chars = Array.from(characters);
+  const height = Math.ceil(chars.length / 16) * 64;
+  glyphs.clearRect(0, 0, 1024, height);
+  chars.forEach((character, index) => {
+    const x = (index % 16) * 64;
+    const y = Math.floor(index / 16) * 64;
+    glyphs.save();
+    glyphs.beginPath();
+    glyphs.rect(x, y, 64, 64);
+    glyphs.clip();
+    glyphs.fillText(character, x + 32, y + 46);
+    glyphs.restore();
+  });
+  const { data } = glyphs.getImageData(0, 0, 1024, height);
+  const alpha = new Uint8Array(1024 * height);
   for (let i = 0; i < alpha.length; i++) alpha[i] = data[i * 4 + 3];
   return alpha;
 };
