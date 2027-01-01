@@ -189,8 +189,8 @@ def extract(args, spine_renderer):
     }
     if not args.server_only:
         catalog["castleAudit"] = {
-            "keepRecords": 220,
-            "allianceRecords": 9,
+            "keepRecords": sum(r["kind"] == "keep" for r in records),
+            "allianceRecords": sum(r["kind"] == "alliance" for r in records),
             "missingRecords": sum(item["status"] == "missing" for item in castle_audit),
             "inventory": "assets/castle-inventory.json",
             "resourceVersion": SNAPSHOT,

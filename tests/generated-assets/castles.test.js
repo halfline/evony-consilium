@@ -27,6 +27,8 @@ test("the source inventory is represented, including explicitly unavailable hist
       .size,
     9,
   );
+  assert.equal(catalog.castleAudit.keepRecords, 220);
+  assert.equal(catalog.castleAudit.allianceRecords, 9);
   assert.equal(assets.size, catalog.assets.length);
   for (const record of inventory) {
     const asset = assets.get(record.asset);
