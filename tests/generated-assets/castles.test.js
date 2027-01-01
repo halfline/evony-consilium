@@ -20,14 +20,14 @@ test("the source inventory is represented, including explicitly unavailable hist
   assert.equal(
     new Set(inventory.filter((r) => r.kind === "keep").map((r) => r.gameId))
       .size,
-    220,
+    232,
   );
   assert.equal(
     new Set(inventory.filter((r) => r.kind === "alliance").map((r) => r.gameId))
       .size,
     9,
   );
-  assert.equal(catalog.castleAudit.keepRecords, 220);
+  assert.equal(catalog.castleAudit.keepRecords, 232);
   assert.equal(catalog.castleAudit.allianceRecords, 9);
   assert.equal(assets.size, catalog.assets.length);
   for (const record of inventory) {
@@ -43,6 +43,8 @@ test("the source inventory is represented, including explicitly unavailable hist
 test("named upgrades and alternate designs share one family", () => {
   const expected = new Map([
     ["Thebes", ["Throne", "Imperium", "Divinity"]],
+    ["Palace of Blachernae", ["Frostglow", "Dawnlight", "Firmament"]],
+    ["Frost Dragon Citadel", ["Standard", "Sealed", "Awakening", "Unleashed"]],
     ["Silver Wonder", ["Snowfall", "Blossom"]],
     ["Verona", ["Dawn", "Night"]],
     ["Arcanum Athenaeum", ["Standard", "Neophyte", "Mage", "Archmage"]],
@@ -62,6 +64,12 @@ test("named upgrades and alternate designs share one family", () => {
     );
     assert.ok(matches.every((a) => !a.unavailable));
   }
+  assert.deepEqual(
+    entries
+      .find((f) => f.name === "Palace of Blachernae")
+      .variants.map((a) => a.tier),
+    [1, 2, 3],
+  );
   assert.ok(entries.some((f) => f.name === "Desert Palace"));
   assert.ok(entries.some((f) => f.name === "Fortress Pyramid"));
   assert.deepEqual(

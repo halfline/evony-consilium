@@ -8,6 +8,7 @@ const portraits = JSON.parse(
 test("avatar catalog has unique IDs, valid categories, a default, and available images", () => {
   const ids = new Set(portraits.avatars.map((avatar) => avatar.id));
   assert.equal(ids.size, portraits.avatars.length);
+  assert.equal(ids.size, 137);
   assert.ok(ids.has(portraits.defaultId));
   for (const avatar of portraits.avatars) {
     assert.ok(avatar.name || avatar.culture);
@@ -49,4 +50,8 @@ test("portrait categories follow client general_type, with unlabeled culture por
     (avatar) => avatar.name === "Dragon God - Martinus",
   );
   assert.equal(martinus.category, "general");
+  const alexios = portraits.avatars.find(
+    (avatar) => avatar.name === "Empire Revival - Alexios I Skin",
+  );
+  assert.equal(alexios.category, "general");
 });

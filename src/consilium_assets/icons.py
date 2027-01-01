@@ -9,7 +9,7 @@ from consilium_assets.json_file import write_json
 from consilium_assets.snapshot import ANDROID_BUNDLES, SNAPSHOT
 
 MAP_ICONS = {
-    "server": ("mainui", "sprite/ui/uimainui/base/icon_earth.png"),
+    "server": ("mainui-early", "sprite/ui/uimainui/base/icon_earth.png"),
     "boc": ("ui-icon-menu", "sprite/ui/icon/uimenuicon/menu_98.png"),
     "bog": ("ui-icon-menu", "sprite/ui/icon/uimenuicon/menu_99.png"),
     "allstars": ("ui-icon-menu", "sprite/ui/icon/uimenuicon/menu_114.png"),

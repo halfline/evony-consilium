@@ -26,7 +26,8 @@ class FetchSelectionTest(unittest.TestCase):
         self.assertIn("dep-a", direct)
         self.assertNotIn("dep-b", direct)
         self.assertIn("dep-b", full)
-        self.assertIn("map-data", direct)
+        self.assertTrue({"map-data", "map-data-first"} <= direct)
+        self.assertIn("mainui-early", direct)
         self.assertTrue({"mainui", "ui-icon-menu", "ui-army-icon-early"} <= direct)
 
 
@@ -46,6 +47,6 @@ class CatalogConfigTest(unittest.TestCase):
             config = Path(directory)
             extract_config(archive.read_bytes(), config)
             language = parse_language((config / "en-US.bytes").read_text())
-            self.assertEqual(len(configuration_records(config, language)), 250)
-            self.assertEqual(len(upgrade_tiers(config)), 73)
-            self.assertEqual(len(subcity_requests(config, language)), 84)
+            self.assertEqual(len(configuration_records(config, language)), 262)
+            self.assertEqual(len(upgrade_tiers(config)), 79)
+            self.assertEqual(len(subcity_requests(config, language)), 86)

@@ -24,9 +24,11 @@ DIRECT_BUNDLES = {
     "prefab-map-kingdom",
     "prefab-map-resource",
     "map-data",
+    "map-data-first",
     "map-sprite-common",
     "map-sprite-famouscity",
     "mainui",
+    "mainui-early",
     "ui-icon-menu",
     "ui-army-icon-early",
 }

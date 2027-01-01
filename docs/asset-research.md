@@ -1,6 +1,6 @@
 # Evony graphics investigation
 
-Investigated October 5, 2026 for **Evony: The King's Return**.
+Updated December 31, 2026 for **Evony: The King's Return**.
 
 ## Current public resource source
 
@@ -8,28 +8,28 @@ The current castle catalog is generated from game configuration, not an editoria
 
 Pinned inputs:
 
-- [Android resource manifest, version 397319](https://emggcdn1.ucimg.co/android/UploadBundles/397319_8AF4BA72AD6CF179DE8EBC3B544C232D_download_config.txt)
-- [Bundle dependency index](https://emggcdn1.ucimg.co/android/UploadBundles/BundleMap-397319.zip)
-- [Game configuration archive](https://emggcdn1.ucimg.co/config_data/9a2957927cfdbab51180f33211aaa9f3.zip)
-- [English localization archive](https://emggcdn1.ucimg.co/config_data/en-US_f0ec476e8fd3042cd98808faa7ac3090.zip)
+- [Android resource manifest, version 404710](https://emggcdn1.ucimg.co/android/UploadBundles/404710_FC3793BCF625930DBFE2A9B0F062DB9F_download_config.txt)
+- [Bundle dependency index](https://emggcdn1.ucimg.co/android/UploadBundles/BundleMap-404710.zip)
+- [Game configuration archive](https://emggcdn1.ucimg.co/config_data/6955135957f3f57425c2b165b4cb44d3.zip)
+- [English localization archive](https://emggcdn1.ucimg.co/config_data/en-US_e8408946a3a3efc284811abf4e40e6d5.zip)
 
-The configuration archive was the newest production entry listed on October 5. This is a pinned client snapshot; inclusion in configuration does not establish current acquisition eligibility or an event's live status.
+The configuration and English labels match the data loaded by Android 5.41.0 on December 31. A configured design may belong to a past or upcoming event.
 
-`scripts/fetch-current-assets.py` fetches castle bundles and their direct available dependencies for static previews, checks compressed sizes against the manifest, caches downloads and records URL/size/SHA-256 provenance. Optional `--all-dependencies` follows the complete dependency graph, including UI and particle resources; that substantially increases the download. Resources have names such as `prefab-map-castle_1458192241.brotlii`.
+`scripts/fetch-current-assets.py` fetches castle bundles and their direct available dependencies for static previews, checks compressed sizes against the manifest, caches downloads and records URL/size/SHA-256 provenance. Optional `--all-dependencies` follows the complete dependency graph, including UI and particle resources; that substantially increases the download. Resources have names such as `prefab-map-castle_3473360786.brotlii`.
 
 These are **block Brotli containers**, not one Brotli stream. The `BROTLIFILE` signature is followed by a marker, uncompressed size, block size, and a table of absolute compressed block offsets. Decode each block independently, concatenate, and check the resulting length. `consilium_assets.brotli_container.decode` implements that container. The decoded files are UnityFS bundles, readable with UnityPy.
 
 ## Complete configured castle inventory
 
-`CastleDressUpConfig.bytes` contains 220 records with a keep map prefab path. `GuildCastleSkinConfig.bytes` contains nine alliance glory skin records. Timed copies share graphics and are merged by prefab path; hidden upgrade records remain included. `CastleDressUpgradeConfig.bytes` supplies explicit keep upgrade tiers. English localization supplies names instead of guessing them from filenames. Castle filters use the client's `child_type` IDs (field 102): Activity (1), Collection (2), Excellent (3), Champion (4). Labels come from the Classic default entries' localized `child_type_name` (field 120), and every decoration is assigned by its actual category ID. This avoids a stale Activity title on the Deep Sea Palace record, whose category ID correctly places it in Collection. The application gives Classic culture appearances their own Culture filter and excludes them from the decoration category filters. An upgrade chain spanning categories remains browseable in each applicable category, with all its tiers available in its popup.
+`CastleDressUpConfig.bytes` contains 232 records with a keep map prefab path. `GuildCastleSkinConfig.bytes` contains nine alliance glory skin records. Timed copies share graphics and are merged by prefab path; hidden upgrade records remain included. `CastleDressUpgradeConfig.bytes` supplies explicit keep upgrade tiers. English localization supplies names instead of guessing them from filenames. Castle filters use the client's `child_type` IDs (field 102): Activity (1), Collection (2), Excellent (3), Champion (4). Labels come from the Classic default entries' localized `child_type_name` (field 120), and every decoration is assigned by its actual category ID. This avoids a stale Activity title on the Deep Sea Palace record, whose category ID correctly places it in Collection. The application gives Classic culture appearances their own Culture filter and excludes them from the decoration category filters. An upgrade chain spanning categories remains browseable in each applicable category, with all its tiers available in its popup.
 
-The audit is shipped as `web/assets/castle-inventory.json`: every source record maps to its catalog asset and extraction status. Castle of Wonder's parameterized prefab expands into seven culture variants, so the audit has 235 rows covering 229 distinct source records. This count is not the number of unique selectable castles.
+The audit is shipped as `web/assets/castle-inventory.json`: every source record maps to its catalog asset and extraction status. Castle of Wonder's parameterized prefab expands into seven culture variants, so the audit has 247 rows covering 241 distinct source records. This count is not the number of unique selectable castles.
 
 Verified examples include Thebes (Throne, Imperium, Divinity), Silver Wonder (Snowfall, Blossom), Verona (Dawn, Night), Fortress Pyramid, Desert Palace, Arcanum Athenaeum (base plus Neophyte, Mage, Archmage), and Shushan Peak (base plus Monster Queller, Fiend Purger, Celestials Vanquisher). Independent designs have separate browser entries; explicit upgrade chains share a tier popup.
 
 All nine configured alliance skins are included: Holy Angel Castle, Camelot, Sigiriya, Star Fort, Loulan, Atlantis, Atlantis – Oracle, Rhodes, and Rhodes – Sacred Radiance. They are searchable under “Chalons Alliance Glory Castle.” Atlantis and Rhodes designs are separate picker entries. The ordinary alliance castle uses the 2×2 default from `GuildCastleObject.edgeGridCount`. Glory skins use the 4×4 footprint from field 117 (`size`) of `GuildCastleSkinConfig`, rather than a hardcoded size. Battlefield footprints are read from `BattlefieldConfig.range`, confirmed by the client's `GetBattleBuildingGridCount` function. Knight's Hall, Portal, Battlefield Hospital, Blessing Tower, March Tower, Rally Hall and Crystal Mine are 3×3; Constantinople is 5×5. Castle and building footprints are derived automatically from the catalog in every map, including imported and inactive layouts. Old dimensions are corrected on load. If the corrected footprint overlaps an unchanged placement or crosses the map edge, that object returns to the unplaced list and the application reports that it needs repositioning. New appearance changes reject overlaps. Only blocked areas have editable dimensions.
 
-Three historical keep records remain in configuration but their map prefabs and icon resources are absent from the current manifest: Town_Harlek, Town_Sophia and Town_Swan, all named “Elegant Noble Castle Decoration.” Their UI preview prefabs refer to the excluded `ignore-others` resource group. They remain visible in the family popup with an unavailable badge and cannot be selected. Other variants of the family have real graphics. No unrelated castle image substitutes for a missing resource.
+Prague – Year’s End and Prague – New Year’s Dawn have configuration entries but no matching artwork in the bundle map. Three historical keep records remain in configuration but their map prefabs and icon resources are absent from the current manifest: Town_Harlek, Town_Sophia and Town_Swan, all named “Elegant Noble Castle Decoration.” Their UI preview prefabs refer to the excluded `ignore-others` resource group. They remain visible in the family popup with an unavailable badge and cannot be selected. Other variants of the family have real graphics. No unrelated castle image substitutes for a missing resource.
 
 ## Rendering and growth
 
@@ -57,7 +57,7 @@ The seven cultures are Europe, China, Japan, Korea, America, Russia and Arabia. 
 
 The legacy terrain/resource sprites come from the public WebGL client at `https://ew.evony.com/`, whose update script exposes `https://ewggcdn.ucimg.co/webgl/WebBuild/StreamingAssets/AssetsBundles/`. The earlier resource index was 323936. `scripts/extract-assets.py` retains this route for ground tiles, resources, objective sprites and overview images.
 
-The pinned Android `map-data` bundle supplies the XML/Tiled grids. Server uses WorldMap (1201×1201); BoC uses BattleField, BoG BattleField2, Chalons BattleField4 and All-Star BattleField_AllStar (301×301); Civilization uses BattleField_PvpCivilizationClash (601×601). Toulon uses the BoC layout. These assignments were checked against the client MapResource.GetMapName implementation; BattleField3 belongs to Huns rather than Toulon.
+The Android `map-data-first` bundle supplies the server grid and `map-data` supplies the battlefield grids. Server uses WorldMap (1201×1201); BoC uses BattleField, BoG BattleField2, Chalons BattleField4 and All-Star BattleField_AllStar (301×301); Civilization uses BattleField_PvpCivilizationClash (601×601). Toulon uses the BoC layout. These assignments were checked against the client MapResource.GetMapName implementation; BattleField3 belongs to Huns rather than Toulon.
 
 `scripts/extract-terrain.py` decodes CSV, gzip/base64 byte grids and gzip/base64_1 CSV grids, exports original WorldMap1/WorldMap2 sprites from `map-sprite-common`, and derives blocked cells from tileset terrain properties. Invisible decorative tiles do not block placement. Runtime placement checks every cell of an entity's footprint and excludes fixed landmarks. Map terrain lives outside editable formation data.
 
@@ -81,7 +81,7 @@ The downloader includes `prefab-map-kingdom`, `prefab-map-resource` and their di
 
 ## Player portraits
 
-`scripts/extract-avatars.py` reads the same pinned resource version 397319. `AvatarConfigure` supplies localized monarch-image names and portrait paths; `RoleResourceConfig` supplies default culture portraits and monarch-avatar paths, with names resolved through `ItemsConfigure` and English localization. Duplicate image paths are collapsed. The picker offers seven culture filters, Collection, and General. Culture portraits have no visible names; culture text remains available for accessible button labels and search. General includes general skins, while collected monarch avatars and monarch images appear in Collection. These are portrait categories, independent of castle categories.
+`scripts/extract-avatars.py` reads portraits from both `mainui` and `mainui-early` in snapshot 404710. `AvatarConfigure` supplies localized monarch-image names and portrait paths; `RoleResourceConfig` supplies default culture portraits and monarch-avatar paths, with names resolved through `ItemsConfigure` and English localization. Duplicate image paths are collapsed. The picker offers seven culture filters, Collection, and General. Culture portraits have no visible names; culture text remains available for accessible button labels and search. General includes general skins, while collected monarch avatars and monarch images appear in Collection. These are portrait categories, independent of castle categories.
 
 Category verification uses the Android client, rather than words in display names: `UIChangeArtWindow` has `cultureToggle`, `collectionToggle`, and `generalToggle`. Their Start callbacks (`0x3BAB05C`, `0x3BAB064`, `0x3BAB070`) set `FigureType` to 0, 1, and 2 respectively. `ShowArtList` compares this with `RoleResourceConfig.general_type`, protobuf field 110 (comparison at `0x3BA59C0`). Thus type 0 supplies culture portraits, type 1 supplies Collection, and type 2 supplies General. Dragon God – Martinus and Elektra are General even though their localized item names omit “Skin.” `AvatarConfigure` monarch-image entries are also grouped in Collection. Type 1000 is a champion background with a different unlock schema and is excluded from the portrait list.
 
@@ -103,10 +103,10 @@ Temple sprite previews are calibrated to 98% of their 4×4 footprint width using
 
 ### Map menu emblems
 
-`scripts/extract-map-icons.py` extracts transparent native menu sprites from snapshot 397319. BuildingMenu and English labels link menu_98 to Constantinople, menu_99 to Gaugamela, menu_114 to All-Star, menu_129 to Chalons, and menu_178 to Civilization Ultimate Battlefield. The server selector uses the client's icon_earth. Toulon shares the Constantinople emblem, matching the supplied in-game screenshot. Source bundle hashes and Unity paths are recorded in `web/assets/map-icons/manifest.json`.
+`scripts/extract-map-icons.py` extracts transparent native menu sprites from snapshot 404710. BuildingMenu and English labels link menu_98 to Constantinople, menu_99 to Gaugamela, menu_114 to All-Star, menu_129 to Chalons, and menu_178 to Civilization Ultimate Battlefield. The server selector uses the client's icon_earth from `mainui-early`. Toulon shares the Constantinople emblem, matching the supplied in-game screenshot. Source bundle hashes and Unity paths are recorded in `web/assets/map-icons/manifest.json`.
 
 ### Discord branding
 
 `web/assets/branding/discord.svg` is the unmodified white Discord symbol downloaded from Discord's official branding page (https://discord.com/branding), asset https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d7f4ef6498ac018f2c55_Symbol.svg. It is displayed inside a Blurple button linking to the team's Discord invite or channel.
 
-Attack march tiles use the original infantry, archer, cavalry and siege engine sprites from `ui-army-icon-early` in snapshot 397319. Run `scripts/extract-troop-icons.py --bundles <snapshot-directory>` to reproduce the WebP images and source manifest in `web/assets/troop-icons`. Preset marches start with blank counts; no march-size heuristic is applied.
+Attack march tiles use the original infantry, archer, cavalry and siege engine sprites from `ui-army-icon-early` in snapshot 404710. Run `scripts/extract-troop-icons.py --bundles <snapshot-directory>` to reproduce the WebP images and source manifest in `web/assets/troop-icons`. Preset marches start with blank counts; no march-size heuristic is applied.

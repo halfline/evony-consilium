@@ -154,14 +154,18 @@ def extract_terrain(bundles, output):
     """Write terrain binaries, tile sprites, overviews, and manifest.json."""
     output.mkdir(parents=True, exist_ok=True)
     bundle = next(bundles.glob("map-data_*"))
+    world_bundle = next(bundles.glob("map-data-first_*"))
     sprite_bundle = next(bundles.glob("map-sprite-common_*"))
     texts = _text_assets(bundle)
+    texts["WorldMap"] = _text_assets(world_bundle)["WorldMap"]
     sprites = _world_sprites(sprite_bundle)
     exported = {}
     manifest = {
         "snapshot": SNAPSHOT,
         "maps": {},
-        "sources": [_source_record(path) for path in (bundle, sprite_bundle)],
+        "sources": [
+            _source_record(path) for path in (bundle, world_bundle, sprite_bundle)
+        ],
     }
     for key, name in MAP_FILES.items():
         root = ElementTree.fromstring(texts[name])

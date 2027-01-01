@@ -2,7 +2,7 @@
 
 A static JavaScript alliance formation and hive planner for **Evony: The King's Return**, deployable to GitHub Pages. Uses extracted original game sprites, an adjustable isometric grid, and shared Google Drive project folders.
 
-**Current status:** original client terrain grids and tile sprites are loaded for Server, BoC, BoG, Chalons, All-Star, Civilization and Toulon. Lakes and mountains restrict placement, and the server's fixed throne, towers, catapults, temples and Arch of Triumph are populated automatically. Blank maps allow unrestricted planning. Resources are pinned to public client version 397319. The adjustable camera projection remains an approximation; seasonal textures and battlefield objective locations are not yet reproduced. At distant zoom levels a simplified terrain overview replaces individual sprites.
+**Current status:** original client terrain grids and tile sprites are loaded for Server, BoC, BoG, Chalons, All-Star, Civilization and Toulon. Lakes and mountains restrict placement, and the server's fixed throne, towers, catapults, temples and Arch of Triumph are populated automatically. Blank maps allow unrestricted planning. Resources are pinned to public client version 404710. The adjustable camera projection remains an approximation; seasonal textures and battlefield objective locations are not yet reproduced. At distant zoom levels a simplified terrain overview replaces individual sprites.
 
 ## Run
 
@@ -100,7 +100,7 @@ Teams can optionally install an [Apps Script synchronizer](docs/apps-script.md) 
 
 - Team dashboard: editable name/logo, optional Discord chat link, and player/map counts.
 - Players: names, per-player alliance tags, optional account ID **strings** (preserves leading zeros), keep levels, avatars, and castle sprites/tiers. Dedicated profile tabs track In-City/In-Rally/Solo buffs, enemy troop debuffs, march sizes at a fixed +200% boost, named marches (T16 at K45 and T17 at K50), and rally capacity. Marches has Attack and Reinforcements subtabs. Attack retains generated strategies; reinforcement marches start empty and are entered manually. Debuffs follows Buffs and records attack, defense, and HP reductions for Ground, Archers, Mounted, and Siege as negative percentages, automatically adding a minus sign to positive entries. Blank statistics remain unknown; entered zeros are preserved.
-- Visual browser: all 220 configured keep-decoration records and nine alliance glory skin records, with duration duplicates merged. Culture castles have their own filter. Decoration filters use Activity, Collection, Excellent and Champion. Upgrade tiers share one castle entry with a tier popup; alternate designs have independent entries. Three historical Elegant Noble variants have unavailable resources and are shown explicitly as unavailable. Additional sprites can be imported.
+- Visual browser: all 232 configured keep-decoration records and nine alliance glory skin records, with duration duplicates merged. Culture castles have their own filter. Decoration filters use Activity, Collection, Excellent and Champion. Upgrade tiers share one castle entry with a tier popup; alternate designs have independent entries. Two Prague designs and three historical Elegant Noble variants are marked unavailable because their artwork is missing. Additional sprites can be imported.
 - Server hive, BoC, BoG, Chalons, All-Stars, Civilization Battlefield, and Toulon contexts; custom battlefield entries for future modes.
 - Drag keeps onto a skewed grid; enter exact coordinates; pan, zoom, fit a formation, or see the entire planning extent. Arrow keys move selected unlocked keeps.
 - One compact formation: Arrange packs higher keep levels nearest the rally setter’s current position, without configurable gaps or a separate center. The highest keep is the default rally setter; a hover or long-press star selects another, independently per map. Locked keeps and occupied footprints are respected.
@@ -126,14 +126,14 @@ The included `.github/workflows/pages.yml` builds and deploys pushes to `master`
 
 See [the asset investigation](docs/asset-research.md) for verified URLs, findings, limitations, and how to obtain newer resources from an installed client.
 
-The downloader uses public CDN manifests and graphics bundles. The CDN no longer serves the configuration archives for snapshot 397319. Fresh builds use the catalog fields and English labels in `src/consilium_assets/catalog-397319.zip`. If both original archives are in `.asset-cache/397319`, the downloader extracts those instead. After extracting the originals, run `.venv/bin/python scripts/pack-catalog-config.py` to regenerate the subset. The legacy extractor supplies background and resource tiles, followed by the current castle extractor. Run `npm install` first for the offline Spine renderer. The deployed app has no Spine runtime dependency. Use Python 3.12 and a separate virtual environment. The editable install provides the `consilium_assets` package imported by the extraction scripts, including UnityPy 1.25.4, Pillow, Brotli, and NumPy:
+The downloader uses public CDN manifests and graphics bundles. Fresh builds use the catalog fields and English labels in `src/consilium_assets/catalog-404710.zip`. If both original archives are in `.asset-cache/404710`, the downloader extracts those instead. After extracting the originals, run `.venv/bin/python scripts/pack-catalog-config.py` to regenerate the subset. The legacy extractor supplies background and resource tiles, followed by the current castle extractor. Run `npm install` first for the offline Spine renderer. The deployed app has no Spine runtime dependency. Use Python 3.12 and a separate virtual environment. The editable install provides the `consilium_assets` package imported by the extraction scripts, including UnityPy 1.25.4, Pillow, Brotli, and NumPy:
 
 ```sh
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e .
 .venv/bin/python scripts/extract-assets.py --download --bundles-dir .asset-cache/legacy
 .venv/bin/python scripts/fetch-current-assets.py
-.venv/bin/python scripts/extract-current-castles.py --bundles .asset-cache/397319/decoded --config .asset-cache/397319/config
+.venv/bin/python scripts/extract-current-castles.py --bundles .asset-cache/404710/decoded --config .asset-cache/404710/config
 ```
 
 `npm run assets` runs the acquisition coordinator with `--avatars`, `--terrain`, and `--icons` for local development. `npm run build` runs the same complete sequence in a fresh temporary directory, so an old generated catalog cannot supply missing build inputs. The individual Python commands remain available for investigation.
@@ -194,12 +194,12 @@ The app uses optional Google Fonts for typography, with local system font fallba
 
 Maps use a separate list and editor from Players. Add a map by choosing its type and formation name: Server defaults to **Hive**, and battlefields default to **Rally**. Names can be changed freely. Each map retains its own placements, buildings, tiles, and background while sharing the project’s players. Opening an empty Maps screen starts the Add Map dialog.
 
-Add Player offers castle and avatar pickers side by side. Avatars can be searched by name and filtered by portrait category, and changed later in the Players editor. To regenerate the portrait catalog from the cached snapshot, run `.venv/bin/python scripts/extract-avatars.py --bundles .asset-cache/397319/decoded --config .asset-cache/397319/config`.
+Add Player offers castle and avatar pickers side by side. Avatars can be searched by name and filtered by portrait category, and changed later in the Players editor. To regenerate the portrait catalog from the cached snapshot, run `.venv/bin/python scripts/extract-avatars.py --bundles .asset-cache/404710/decoded --config .asset-cache/404710/config`.
 
 To regenerate terrain after fetching the pinned bundles:
 
 ```sh
-python scripts/extract-terrain.py --bundles .asset-cache/397319/decoded
+python scripts/extract-terrain.py --bundles .asset-cache/404710/decoded
 ```
 
 The terrain extractor uses the same `consilium-assets` install as the castle extractor.

@@ -82,11 +82,14 @@ def portrait_requests(config):
 def extract_avatars(bundles, config, output):
     """Write portrait WebPs and avatar-catalog.json. Returns (written, missing)."""
     requests, categories = portrait_requests(config)
-    bundle = next(bundles.glob("mainui_*.brotlii"))
-    environment = UnityPy.load(str(bundle))
+    sources = [
+        next(bundles.glob("mainui_*.brotlii")),
+        next(bundles.glob("mainui-early_*.brotlii")),
+    ]
     sprites = {
         path.lower().removeprefix("assets/packageres/raw/").removesuffix(".png"): ref
-        for path, ref in environment.container.items()
+        for bundle in sources
+        for path, ref in UnityPy.load(str(bundle)).container.items()
         if ref.type.name == "Sprite"
     }
     destination = output / "avatars"
@@ -141,6 +144,7 @@ def extract_avatars(bundles, config, output):
                     "sha256": hashlib.sha256(bundle.read_bytes()).hexdigest(),
                     "url": ANDROID_BUNDLES + bundle.name,
                 }
+                for bundle in sources
             ],
         },
     )
